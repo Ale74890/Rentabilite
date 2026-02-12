@@ -1,17 +1,51 @@
 import React, { useState, useMemo, useContext, useCallback } from 'react';
 import { useProjects } from '../hooks/useProjects';
 import { useSettings } from '../contexts/SettingsContext';
+import { ThemeContext } from '../contexts/ThemeContext';
 import { Chantier, ProjectStatus, ProjectType } from '../types';
 import ProjectCard from './ProjectCard';
 import ProjectRow from './ProjectRow';
 import ProjectForm from './ProjectForm';
 import Settings from './Settings';
-import { Settings as SettingsIcon } from 'lucide-react';
+import {
+  Settings as SettingsIcon,
+  LayoutDashboard,
+  BarChart3,
+  Moon,
+  Sun,
+  PlusCircle,
+  Leaf,
+  Wallet,
+  TrendingUp,
+  PieChart,
+  Calendar,
+  Users,
+  Medal,
+  Clock,
+  ArrowUpRight,
+  Search,
+  X,
+  Sprout,
+  Scissors,
+  HardHat
+} from 'lucide-react';
+import {
+  ResponsiveContainer,
+  ComposedChart,
+  CartesianGrid,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Bar,
+  Line,
+  ReferenceLine
+} from 'recharts';
 
 type ViewMode = 'dashboard' | 'analytics';
 
 const Dashboard: React.FC = () => {
   const { projects, addProject, updateProject } = useProjects();
+  const { settings } = useSettings();
   const [selectedProject, setSelectedProject] = useState<Chantier | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -19,6 +53,8 @@ const Dashboard: React.FC = () => {
   const [typeFilter, setTypeFilter] = useState<ProjectType | 'all'>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('dashboard');
   const { theme, toggleTheme } = useContext(ThemeContext);
+
+  const OBJECTIF_RENTABILITE = settings.objectifRentabilite;
 
   const handleCreateNew = () => {
     setSelectedProject(null);
