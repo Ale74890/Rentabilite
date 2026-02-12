@@ -1,0 +1,5 @@
+{
+  "name": "Paysage Rentabilité Pro",
+  "description": "Rentabilité instantanée de chaque chantier. Importation automatique des données, calcul complet des marges, tableau comparatif, alerte si marge faible, export PDF en 1 clic.",
+  "requestFramePermissions": []
+}
